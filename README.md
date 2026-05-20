@@ -8,12 +8,12 @@ The pipeline is organised in seven stages: data preprocessing, augmentation, cla
 
 ## Dataset
 
-The dataset consists of Indonesian tweets pre-split into train, validation, and test, with binary labels (`0` = Non-sarcastic, `1` = Sarcastic). Original tweets contain anonymised placeholders such as `<username>`, `<link>`, and `<hashtag>` that are stripped during preprocessing.
+The dataset is from https://huggingface.co/datasets/w11wo/twitter_indonesia_sarcastic, it consists of Indonesian tweets pre-split into train, validation, and test, with binary labels (`0` = Non-sarcastic, `1` = Sarcastic). Original tweets contain anonymised placeholders such as `<username>`, `<link>`, and `<hashtag>` that are stripped during preprocessing.
 
 | Split | Samples | Non-sarcastic | Sarcastic |
 | --- | --- | --- | --- |
 | Train | 1,878 | 1,408 | 470 |
-| Validation | 268 | — | — |
+| Validation | 268 | 201 | 67 |
 | Test | 538 | 404 | 134 |
 | **Total** | **2,684** | — | — |
 
@@ -40,7 +40,6 @@ A two-layer stacked bidirectional LSTM with an attention pooling layer, initiali
 - BiLSTM-2: input 256 to hidden 128 per direction (256 total)
 - Attention: linear projection to scalar score per timestep, softmax weighting, weighted sum
 - BatchNorm1d on attention context
-- Dropout (tunable) at multiple stages
 - Linear(256 to 64) with ReLU, then Linear(64 to 1) producing a single binary logit
 - **Total parameters: 3,253,166**
 
@@ -49,7 +48,6 @@ A two-layer stacked bidirectional LSTM with an attention pooling layer, initiali
 A pre-trained Indonesian BERT base model fine-tuned end-to-end for binary sequence classification:
 
 - 12 transformer layers, 768 hidden, 12 attention heads
-- Classifier head: Dropout to Linear(768 to 2)
 - Tokenizer: `AutoTokenizer.from_pretrained('indobenchmark/indobert-base-p1')`
 - Max sequence length: 128 tokens
 - **Total parameters: 124,442,882**
@@ -91,7 +89,7 @@ All tuning runs are logged to **TensorBoard** (per-epoch scalars and per-config 
 
 ### BiLSTM Grid Search
 
-A grid search over 4 configurations (2 learning rates x 2 dropouts, fixed hidden=128) is run for up to 10 epochs per config with early stopping (patience=5):
+A grid search over 4 configurations (2 learning rates (1e-3, 5e-4) x 2 dropouts (0.5, 0.3), fixed hidden=128) is run for up to 10 epochs per config with early stopping (patience=5):
 
 | Learning Rate | Dropout | Hidden | Val F1-macro |
 | --- | --- | --- | --- |
@@ -104,7 +102,7 @@ A grid search over 4 configurations (2 learning rates x 2 dropouts, fixed hidden
 
 ### IndoBERT Grid Search
 
-A grid over 4 configurations (2 learning rates  x 2 dropouts, fixed warmup=0, epochs=3, weight_decay=0.1) is run with early stopping (patience=3):
+A grid over 4 configurations (2 learning rates (3e-5, 5e-5) x 2 dropouts (0.1, 0.2), fixed warmup=0, epochs=3, weight_decay=0.1) is run with early stopping (patience=3):
 
 | Learning Rate | Dropout | Warmup | Epochs | Weight Decay | Val F1-macro |
 | --- | --- | --- | --- | --- | --- |
