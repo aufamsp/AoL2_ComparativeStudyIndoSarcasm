@@ -71,10 +71,7 @@ A lightweight **Random Word Swap** strategy is applied to the minority class onl
 
 Word swap is preferred over synonym replacement for Indonesian because Indonesian WordNet coverage is limited and synonym substitution risks introducing out-of-domain vocabulary or altering the sarcastic intent. Adjacent swapping creates mild surface variation while preserving the original tokens.
 
-| | Non-sarcastic | Sarcastic | Total |
-| --- | --- | --- | --- |
-| Original train | 1,408 | 470 | 1,878 |
-| After augmentation | 1,408 | 1,410 | 2,818 |
+<img width="1416" height="504" alt="class_balance" src="https://github.com/user-attachments/assets/0308c775-c9d0-4130-a856-9657febe0c4b" />
 
 ## Class Imbalance Handling
 
@@ -116,6 +113,8 @@ A grid over 4 configurations (2 learning rates (3e-5, 5e-5) x 2 dropouts (0.1, 0
 ## Key Results
 
 Final test set evaluation (538 samples, 134 sarcastic) after training each model with its best configuration:
+
+<img width="1806" height="634" alt="metrics_comparison" src="https://github.com/user-attachments/assets/098de844-6d05-4753-9019-9d167f4046c6" />
 
 | Metric | BiLSTM+Attention | IndoBERT |
 | --- | --- | --- |
