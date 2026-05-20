@@ -1,0 +1,14 @@
+torch
+torchvision
+transformers
+accelerate
+tensorboard
+gensim
+fasttext
+scikit-learn
+pandas
+numpy
+matplotlib
+seaborn
+wordcloud
+tqdm
